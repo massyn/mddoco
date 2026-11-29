@@ -24,7 +24,7 @@ dev = [
     "pytest>=8.0",
     "pypdf>=4.0",
     "black>=24.0",
-    "ruff>=0.16,<0.17",
+    "ruff>=0.16,<0.18",
 ]
 
 [project.urls]
