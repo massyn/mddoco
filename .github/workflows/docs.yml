@@ -1,0 +1,66 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "src/**"
+      - "pyproject.toml"
+      - "requirements-docs.txt"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "src/**"
+      - "pyproject.toml"
+      - "requirements-docs.txt"
+      - ".github/workflows/docs.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # Hash-locked: requirements-docs.txt is generated from pyproject.toml with
+      #   pip-compile --generate-hashes --strip-extras -o requirements-docs.txt pyproject.toml
+      - name: Install dependencies
+        run: |
+          pip install -q --require-hashes --only-binary :all: -r requirements-docs.txt
+
+      # The site is built by mddoco itself, from this checkout.
+      - name: Install mddoco
+        run: |
+          pip install -q --no-deps .
+
+      - name: Build site
+        run: |
+          mddoco docs --theme site --title "mddoco" --output site/index.html
+
+      - name: Upload site
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

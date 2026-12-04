@@ -30,6 +30,7 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/massyn/mddoco"
 Repository = "https://github.com/massyn/mddoco"
+Documentation = "https://massyn.github.io/mddoco/"
 Issues = "https://github.com/massyn/mddoco/issues"
 
 [project.scripts]
