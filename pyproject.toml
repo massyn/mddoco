@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mddoco"
-version = "2.5.2"
+version = "2.5.3"
 description = "Markdown to HTML/PDF document converter"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,6 +30,7 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/massyn/mddoco"
 Repository = "https://github.com/massyn/mddoco"
+Documentation = "https://massyn.github.io/mddoco/"
 Issues = "https://github.com/massyn/mddoco/issues"
 
 [project.scripts]
