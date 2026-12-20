@@ -14,7 +14,7 @@ from mddoco.preprocessor import (
 
 
 def test_version():
-    assert mddoco.__version__ == "2.5.4"
+    assert mddoco.__version__ == "2.5.5"
 
 
 # --- _parse_csv_line ---
