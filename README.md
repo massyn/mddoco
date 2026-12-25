@@ -5,7 +5,7 @@ A CLI tool that converts a folder of Markdown files to a single HTML, PDF or Wor
 [![Publish to PyPI](https://github.com/massyn/mddoco/actions/workflows/ci.yml/badge.svg)](https://github.com/massyn/mddoco/actions/workflows/ci.yml)
 ![PyPI Version](https://img.shields.io/pypi/v/mddoco) ![PyPI Downloads](https://img.shields.io/pypi/dd/mddoco)
 
-Documentation: https://massyn.github.io/mddoco/
+Documentation: https://mddoco.massyn.net/
 
 ## Installation
 
